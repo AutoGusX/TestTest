@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quota Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Quota Calculator</h1>
+    <p class="subtitle">Configure compensation, quotas, and compare scenarios</p>
+  </header>
+
+  <main class="main">
+    <!-- 1. Compensation setup -->
+    <section class="card" id="compensation">
+      <h2>Compensation Setup</h2>
+      <div class="row">
+        <label for="baseSplit">Base split (%)</label>
+        <input type="number" id="baseSplit" min="0" max="100" step="1" value="60" aria-label="Base split percent">
+      </div>
+      <div class="row">
+        <label for="commissionSplit">Commission split (%)</label>
+        <input type="number" id="commissionSplit" min="0" max="100" step="1" value="40" aria-label="Commission split percent">
+      </div>
+      <div class="row">
+        <label for="ote">On-Target Earnings (OTE) ($)</label>
+        <input type="number" id="ote" min="0" step="1000" value="150000" aria-label="On-target earnings in dollars">
+      </div>
+      <p id="splitError" class="error" role="alert" aria-live="polite"></p>
+    </section>
+
+    <!-- 2. Quota weightings -->
+    <section class="card" id="weightings">
+      <h2>Quota Weightings</h2>
+      <p class="hint">Weights must sum to 100%. They define how much of your variable pay is tied to each quota.</p>
+      <div class="row">
+        <label for="weight1">Weight Quota 1 — Expansion (%)</label>
+        <input type="number" id="weight1" min="0" max="100" step="0.01" value="33.33" aria-label="Weight for expansion quota">
+      </div>
+      <div class="row">
+        <label for="weight2">Weight Quota 2 — Renewal + Expansion (%)</label>
+        <input type="number" id="weight2" min="0" max="100" step="0.01" value="33.33" aria-label="Weight for total quota">
+      </div>
+      <div class="row">
+        <label for="weight3">Weight Quota 3 — Tokens (%)</label>
+        <input type="number" id="weight3" min="0" max="100" step="0.01" value="33.34" aria-label="Weight for token quota">
+      </div>
+      <p id="weightSum" class="hint">Sum: <span id="weightSumValue">100</span>%</p>
+      <p id="weightError" class="error" role="alert" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. Sub-calculator -->
+    <section class="card" id="subcalc">
+      <h2>Target Estimator</h2>
+      <p class="hint">Use last year and assumed rates to suggest Quota 1 (expansion) and Quota 2 (renewal + expansion).</p>
+      <div class="row">
+        <label for="lastYear">Last year total ($)</label>
+        <input type="number" id="lastYear" min="0" step="1000000" value="0" aria-label="Last year total dollars">
+      </div>
+      <div class="row">
+        <label for="renewalRate">Assumed renewal rate (%)</label>
+        <input type="number" id="renewalRate" min="0" max="100" step="1" value="90" aria-label="Assumed renewal rate percent">
+      </div>
+      <div class="row">
+        <label for="expansionRate">Assumed expansion rate (%)</label>
+        <input type="number" id="expansionRate" min="0" max="100" step="1" value="30" aria-label="Assumed expansion rate percent">
+      </div>
+      <div class="subcalc-results" id="subcalcResults" aria-live="polite">
+        <p><strong>Suggested expansion (Q1):</strong> <span id="suggestedQ1">$0</span></p>
+        <p><strong>Suggested total (Q2):</strong> <span id="suggestedQ2">$0</span></p>
+      </div>
+      <button type="button" id="applySubcalc" class="btn btn-primary">Apply to Quota 1 &amp; 2</button>
+    </section>
+
+    <!-- 4. Quota targets -->
+    <section class="card" id="targets">
+      <h2>Quota Targets</h2>
+      <div class="row">
+        <label for="target1">Quota 1 — Expansion ($)</label>
+        <input type="number" id="target1" min="0" step="1000" value="0" aria-label="Expansion quota dollars">
+      </div>
+      <div class="row">
+        <label for="target2">Quota 2 — Renewal + Expansion ($)</label>
+        <input type="number" id="target2" min="0" step="1000" value="0" aria-label="Total renewal plus expansion quota dollars">
+      </div>
+      <div class="row">
+        <label for="target3">Quota 3 — Tokens (count)</label>
+        <input type="number" id="target3" min="0" step="1000" value="0" aria-label="Token quota count">
+      </div>
+    </section>
+
+    <!-- 5. Actuals -->
+    <section class="card" id="actuals">
+      <h2>Achieved / Forecast</h2>
+      <p class="hint">Enter what you have achieved or expect to achieve against each quota.</p>
+      <div class="row">
+        <label for="actual1">Achieved Quota 1 — Expansion ($)</label>
+        <input type="number" id="actual1" min="0" step="1000" value="0" aria-label="Achieved expansion dollars">
+      </div>
+      <div class="row">
+        <label for="actual2">Achieved Quota 2 — Renewal + Expansion ($)</label>
+        <input type="number" id="actual2" min="0" step="1000" value="0" aria-label="Achieved total dollars">
+      </div>
+      <div class="row">
+        <label for="actual3">Achieved Quota 3 — Tokens (count)</label>
+        <input type="number" id="actual3" min="0" step="1000" value="0" aria-label="Achieved token count">
+      </div>
+    </section>
+
+    <!-- 6. Accelerator -->
+    <section class="card" id="accelerator">
+      <h2>Accelerator</h2>
+      <p class="hint">Multiplier on variable pay for attainment above 100% (e.g. 4x or 5x).</p>
+      <div class="row">
+        <label for="acceleratorFactor">Accelerator factor</label>
+        <input type="number" id="acceleratorFactor" min="1" step="0.5" value="4" aria-label="Accelerator factor for over 100 percent">
+      </div>
+    </section>
+
+    <!-- 7. Results -->
+    <section class="card card-results" id="results">
+      <h2>Results</h2>
+      <div class="attainment-block">
+        <p class="attainment-label">Total quota attainment</p>
+        <div class="progress-wrap" role="progressbar" id="progressBar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Total quota attainment percent">
+          <div class="progress-bar" id="progressFill"></div>
+        </div>
+        <p class="attainment-value" id="attainmentValue">0%</p>
+      </div>
+      <div class="payout-block">
+        <p><strong>Base pay:</strong> <span id="basePay">$0</span></p>
+        <p><strong>Variable pay:</strong> <span id="variablePay">$0</span></p>
+        <p class="total-payout"><strong>Total payout:</strong> <span id="totalPay">$0</span></p>
+      </div>
+    </section>
+
+    <!-- 8. Scenario comparison -->
+    <section class="card" id="scenarios">
+      <h2>Scenario Comparison</h2>
+      <p class="hint">Capture up to three scenarios to compare outcomes.</p>
+      <div class="scenario-buttons">
+        <button type="button" id="capture1" class="btn btn-secondary">Capture Scenario 1</button>
+        <button type="button" id="capture2" class="btn btn-secondary">Capture Scenario 2</button>
+        <button type="button" id="capture3" class="btn btn-secondary">Capture Scenario 3</button>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Scenario comparison table">
+        <table class="scenario-table" id="scenarioTable">
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Attainment %</th>
+              <th>Base ($)</th>
+              <th>Variable ($)</th>
+              <th>Total ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-scenario="1">
+              <td>Scenario 1</td>
+              <td id="s1-attainment">—</td>
+              <td id="s1-base">—</td>
+              <td id="s1-variable">—</td>
+              <td id="s1-total">—</td>
+            </tr>
+            <tr data-scenario="2">
+              <td>Scenario 2</td>
+              <td id="s2-attainment">—</td>
+              <td id="s2-base">—</td>
+              <td id="s2-variable">—</td>
+              <td id="s2-total">—</td>
+            </tr>
+            <tr data-scenario="3">
+              <td>Scenario 3</td>
+              <td id="s3-attainment">—</td>
+              <td id="s3-base">—</td>
+              <td id="s3-variable">—</td>
+              <td id="s3-total">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. Export / Import -->
+    <section class="card" id="exportImport">
+      <h2>Save &amp; Load</h2>
+      <p class="hint">Export your data as JSON to reload later. Nothing is stored on any server.</p>
+      <div class="export-import-buttons">
+        <button type="button" id="exportBtn" class="btn btn-primary">Export to JSON</button>
+        <label for="importFile" class="btn btn-secondary file-label">Load from JSON</label>
+        <input type="file" id="importFile" accept=".json,application/json" hidden aria-label="Choose JSON file to load">
+      </div>
+      <p id="importError" class="error" role="alert" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
