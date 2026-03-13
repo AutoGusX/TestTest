@@ -135,12 +135,11 @@
     const a2 = attainment(actuals.actual2, targets.target2);
     const a3 = attainment(actuals.actual3, targets.target3);
 
-    const wSum = weights.weight1 + weights.weight2 + weights.weight3;
-    const norm = wSum > 0 ? wSum / 100 : 0;
+    // Weighted attainment: (w1/100)*a1 + (w2/100)*a2 + (w3/100)*a3 → result in 0–100%
     const weightedAttainment =
-      norm === 0
-        ? 0
-        : (weights.weight1 * a1 + weights.weight2 * a2 + weights.weight3 * a3) / norm;
+      (weights.weight1 / 100) * a1 +
+      (weights.weight2 / 100) * a2 +
+      (weights.weight3 / 100) * a3;
 
     let variablePay;
     if (weightedAttainment <= 100) {
@@ -194,6 +193,9 @@
     bar.setAttribute("aria-valuenow", Math.round(pct * 10) / 10);
     bar.setAttribute("aria-valuemax", pct > 100 ? Math.ceil(pct) : 100);
     byId("attainmentValue").textContent = formatPct(pct);
+    byId("perQuota1").textContent = formatPct(r.perQuota.q1);
+    byId("perQuota2").textContent = formatPct(r.perQuota.q2);
+    byId("perQuota3").textContent = formatPct(r.perQuota.q3);
     byId("basePay").textContent = formatCurrency(r.basePay);
     byId("variablePay").textContent = formatCurrency(r.variablePay);
     byId("totalPay").textContent = formatCurrency(r.totalPay);

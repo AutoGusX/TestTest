@@ -167,9 +167,54 @@ input[type="number"]:focus {
   margin-top: 0.5rem;
 }
 
-/* Results */
+/* Results — side by side */
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.results-panel {
+  min-width: 0;
+}
+
+.results-panel h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.per-quota-attainment {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: var(--bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.per-quota-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0;
+  font-size: 0.9rem;
+}
+
+.per-quota-row:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.per-quota-label {
+  color: var(--text-muted);
+}
+
+.per-quota-value {
+  font-weight: 600;
+}
+
 .card-results .attainment-block {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0;
 }
 
 .attainment-label {
@@ -267,6 +312,12 @@ input[type="number"]:focus {
 .file-label {
   margin: 0;
   cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 480px) {

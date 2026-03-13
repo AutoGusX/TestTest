@@ -122,17 +122,39 @@
     <!-- 7. Results -->
     <section class="card card-results" id="results">
       <h2>Results</h2>
-      <div class="attainment-block">
-        <p class="attainment-label">Total quota attainment</p>
-        <div class="progress-wrap" role="progressbar" id="progressBar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Total quota attainment percent">
-          <div class="progress-bar" id="progressFill"></div>
+      <div class="results-grid">
+        <div class="results-panel results-attainment">
+          <h3>Quota attainment</h3>
+          <div class="per-quota-attainment">
+            <div class="per-quota-row">
+              <span class="per-quota-label">Quota 1 — Expansion</span>
+              <span class="per-quota-value" id="perQuota1">0%</span>
+            </div>
+            <div class="per-quota-row">
+              <span class="per-quota-label">Quota 2 — Renewal + Expansion</span>
+              <span class="per-quota-value" id="perQuota2">0%</span>
+            </div>
+            <div class="per-quota-row">
+              <span class="per-quota-label">Quota 3 — Tokens</span>
+              <span class="per-quota-value" id="perQuota3">0%</span>
+            </div>
+          </div>
+          <div class="attainment-block">
+            <p class="attainment-label">Total weighted attainment</p>
+            <div class="progress-wrap" role="progressbar" id="progressBar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Total quota attainment percent">
+              <div class="progress-bar" id="progressFill"></div>
+            </div>
+            <p class="attainment-value" id="attainmentValue">0%</p>
+          </div>
         </div>
-        <p class="attainment-value" id="attainmentValue">0%</p>
-      </div>
-      <div class="payout-block">
-        <p><strong>Base pay:</strong> <span id="basePay">$0</span></p>
-        <p><strong>Variable pay:</strong> <span id="variablePay">$0</span></p>
-        <p class="total-payout"><strong>Total payout:</strong> <span id="totalPay">$0</span></p>
+        <div class="results-panel results-payout">
+          <h3>Payout</h3>
+          <div class="payout-block">
+            <p><strong>Base pay:</strong> <span id="basePay">$0</span></p>
+            <p><strong>Variable pay:</strong> <span id="variablePay">$0</span></p>
+            <p class="total-payout"><strong>Total payout:</strong> <span id="totalPay">$0</span></p>
+          </div>
+        </div>
       </div>
     </section>
 
